@@ -31,7 +31,6 @@ import hashlib
 import hmac
 import json
 import secrets
-import math
 import sqlite3
 import time
 from collections.abc import Iterator
@@ -39,6 +38,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol, runtime_checkable
 
 from .config import ConfigValidationError, _require_positive_int, _require_str
+from hydra_umc_dev_server.finite import is_finite
 
 CONTRACT_VERSION = "incident-transport/1"
 
@@ -309,7 +309,7 @@ def verify_message(
     if not message.mac or not hmac.compare_digest(message.mac, expected):
         return VerifyResult(False, "bad-signature", "HMAC does not match the registered secret")
 
-    if not math.isfinite(message.sent_at):
+    if not is_finite(message.sent_at):
         return VerifyResult(False, "stale", "sent_at is not a finite number")
     if abs(at - message.sent_at) > policy.replay_window_seconds:
         return VerifyResult(False, "stale",

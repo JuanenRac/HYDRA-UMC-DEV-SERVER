@@ -38,13 +38,13 @@ from __future__ import annotations
 
 import hashlib
 import inspect
-import math
 import re
 import threading
 from dataclasses import dataclass
 from typing import Any, Protocol, runtime_checkable
 
 from .config import ConfigValidationError, _require_positive_int, _require_str
+from hydra_umc_dev_server.finite import is_finite
 
 _VALID_KINDS = ("fake",)
 _MAX_SUGGESTION_CHARS = 8 * 1024
@@ -260,7 +260,7 @@ def _call_with_timeout(call, timeout_seconds: float):
 
 def _usage_problem(completion: RawCompletion) -> str | None:
     for name, value in (("tokens", completion.tokens), ("cost_usd", completion.cost_usd)):
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not is_finite(value) or value < 0:
             return f"provider reported {name}={value!r}, which is not a non-negative number"
     return None
 
