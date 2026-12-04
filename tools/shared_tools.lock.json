@@ -11,7 +11,7 @@
     ".github/workflows/dashboard-dispatch.yml": "3d5217a90b7f4ac86004ab73acb3d7b89a840a4c5ab9c60b25a4b701fa301118",
     "bump_manifest_version.py": "25cc896936eabf025810c2ee4cf81a250e6ef4a64b2d59c789859a7f2b913cb6",
     "src/hydra_umc_dev_server/health_route.py": "81dcd10ef5be0d282794a8e92dee8fe1aebe94e699339d2a68de166b2b11cb23",
-    "src/hydra_umc_dev_server/server_identity.py": "5a5b16285c05649413ec164d2d74c80550953c04ffab22d0cb1f23d7ab2aeb0f",
+    "src/hydra_umc_dev_server/server_identity.py": "b32490cd297c91940dc53fd7ee000850a7520ec94123b1d618df412aafa92a33",
     "tools/_doc_policy.py": "5e2ee517ac1f09ecf7bfaa70cc4fe6db931b63c3309f0a375d29e31fd34272a9",
     "tools/_readme_parity.py": "2bed8fb46ad31215a89e745c227de8d1b8822559a99fcc41e56e9984cce19d81",
     "tools/build_test.py": "a94f109778a8b2d7b4628236af11c54b2b548b396d5564ae43349ec1ff35d4bc",
