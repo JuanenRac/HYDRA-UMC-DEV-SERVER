@@ -48,6 +48,7 @@ from .server_identity import accepts
 from .inventory import scan_project_manifests
 from .node_channel import NodeChannel
 from .plugins import PluginError, PluginRegistry
+from .host_guard import HostGuardMixin
 
 MAX_BODY_BYTES = 4096
 MIN_TOKEN_LENGTH = 24
@@ -146,7 +147,7 @@ class DevServer(ThreadingHTTPServer):
             self._slots.release()
 
 
-class _Handler(HealthRouteMixin, BaseHTTPRequestHandler):
+class _Handler(HostGuardMixin, HealthRouteMixin, BaseHTTPRequestHandler):
     server: DevServer  # type: ignore[assignment]
     metrics_service = "hydra-umc-dev-server"  # the name and version that the common GET /health reports
     metrics_version = __version__
