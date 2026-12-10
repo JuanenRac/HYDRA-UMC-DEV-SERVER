@@ -335,6 +335,8 @@ class SessionAuthenticationTests(unittest.TestCase):
     def test_a_session_without_the_peer_secret_accepts_nothing(self):
         ch = PairedChannel()
         session = IncidentSession(self_node=_DEV, peer_node=_OPS, secret=_SECRETS[_DEV], channel=ch.endpoint("a"))
+        # (no state file: the nonces stay in memory)
+        self.assertEqual(session.state_file, "")
         session.submit_incident("INC-1", {}, now=1000.0)
         ch._to_a.append(self._forged(KIND_ACK, {"incident_id": "INC-1"}, secret=_SECRETS[_OPS]))
         session.pump(now=1000.0)

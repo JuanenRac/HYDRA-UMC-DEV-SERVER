@@ -196,8 +196,8 @@ class VerifierState:
     message (the `incident verify` command) or by several processes."""
 
     seen_nonces: set[str] = field(default_factory=set)
-    # when each nonce was accepted, so nonces older than the replay window can be
-    # forgotten (a message that old is refused as stale anyway)
+    # when each nonce was accepted, or the later time its sender stamped on it, so a
+    # nonce is forgotten only once its message is refused as stale anyway
     nonce_times: dict[str, float] = field(default_factory=dict)
     rate_log: dict[str, list[float]] = field(default_factory=dict)
 
@@ -214,13 +214,14 @@ class VerifierState:
         recent[:] = [t for t in recent if at - t < window]
         return len(recent)
 
-    def accept(self, node: str, nonce: str, at: float, replay_window: float) -> None:
+    def accept(self, node: str, nonce: str, at: float, replay_window: float, sent_at: float | None = None) -> None:
         for old_nonce, seen_at in list(self.nonce_times.items()):
             if at - seen_at > replay_window:
                 self.nonce_times.pop(old_nonce, None)
                 self.seen_nonces.discard(old_nonce)
         self.seen_nonces.add(nonce)
-        self.nonce_times[nonce] = at
+        # a sender whose clock runs ahead keeps its message fresh for longer than the window counted from now
+        self.nonce_times[nonce] = at if sent_at is None else max(at, sent_at)
         self.rate_log.setdefault(node, []).append(at)
 
 
@@ -266,10 +267,10 @@ class SqliteVerifierState(VerifierState):
         row = self._conn.execute("SELECT COUNT(*) FROM messages WHERE node = ? AND ? - at < ?", (node, at, window)).fetchone()
         return int(row[0])
 
-    def accept(self, node: str, nonce: str, at: float, replay_window: float) -> None:
+    def accept(self, node: str, nonce: str, at: float, replay_window: float, sent_at: float | None = None) -> None:
         self._conn.execute("DELETE FROM nonces WHERE ? - at > ?", (at, replay_window))
         self._conn.execute("DELETE FROM messages WHERE ? - at >= 60.0", (at,))
-        self._conn.execute("INSERT INTO nonces(nonce, at) VALUES (?, ?)", (nonce, at))
+        self._conn.execute("INSERT INTO nonces(nonce, at) VALUES (?, ?)", (nonce, at if sent_at is None else max(at, sent_at)))
         self._conn.execute("INSERT INTO messages(node, at) VALUES (?, ?)", (node, at))
 
 
@@ -326,7 +327,7 @@ def verify_message(
                                 f"{authenticated_as!r} sent {recent} messages in the last minute "
                                 f"(limit {policy.max_messages_per_minute})")
 
-        state.accept(authenticated_as, message.nonce, at, policy.replay_window_seconds)
+        state.accept(authenticated_as, message.nonce, at, policy.replay_window_seconds, message.sent_at)
     return VerifyResult(True)
 
 
@@ -369,6 +370,12 @@ class IncidentSession:
     rejected: list[str] = field(default_factory=list)
     _seq: int = 0
     _verifier: VerifierState = field(default_factory=VerifierState)
+    # a file keeps the nonces already accepted, so a restart does not take the messages of the last window again ("" keeps them in memory)
+    state_file: str = ""
+
+    def __post_init__(self) -> None:
+        if self.state_file:
+            self._verifier = SqliteVerifierState(self.state_file)
 
     def _next_id(self, prefix: str) -> str:
         self._seq += 1

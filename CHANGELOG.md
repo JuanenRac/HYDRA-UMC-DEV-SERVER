@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **A message from a node whose clock runs ahead can no longer be replayed:** its nonce was forgotten one window after it arrived while the message still counted as fresh, so the same signed incident, diagnosis or deploy verification could be accepted twice. The nonce is now kept until the message is stale. `IncidentSession` also takes a `state_file` that keeps the nonces across a restart.
+
 - **A web page can no longer use this service through the browser of its own machine:** with no token configured, a page opened on the same computer could point its domain at 127.0.0.1 (DNS rebinding) and read from and post to the API. While the service listens on loopback with no token, a request whose `Host` or `Origin` header does not name this machine now gets `421`; `HYDRA_UMC_DEV_SERVER_ALLOWED_HOSTS` lists other names to accept (comma separated). A service with a token is not affected.
 
 - **A number too large for a float is refused instead of failing with an overflow:** every check of a finite number now goes through one helper, and a test keeps `math.isfinite` from being called anywhere else in the package.
