@@ -9,9 +9,6 @@ on:
   workflow_dispatch:
   # reusable: the SDK, the server and the firmware call it from their own pull requests (see the integration workflow of the SDK)
   workflow_call:
-  schedule:
-    - cron: "37 3 * * 1"
-
 permissions:
   contents: read
 

@@ -17,8 +17,6 @@ on:
         type: string
         required: false
         default: main
-  schedule:
-    - cron: "17 4 * * 1"
   pull_request:
     paths:
       - "bench/docker-compose.server.yml"

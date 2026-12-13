@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 ## [0.3.0] - Hardening and fixes
 
 - **A message from a node whose clock runs ahead can no longer be replayed:** its nonce was forgotten one window after it arrived while the message still counted as fresh, so the same signed incident, diagnosis or deploy verification could be accepted twice. The nonce is now kept until the message is stale. `IncidentSession` also takes a `state_file` that keeps the nonces across a restart.
