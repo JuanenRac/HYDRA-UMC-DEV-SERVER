@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.1] - Current shared tool, regenerated README and no scheduled workflows
+
 - **The shared project tool is refreshed:** `doctor` counts a CHANGELOG note written right under the version heading, and the ecosystem release check reports a clear problem when `repositories` is not a list.
 - **The README is regenerated from its source:** the iOS app is listed as SwiftUI in the related repositories, in the eight languages.
 
