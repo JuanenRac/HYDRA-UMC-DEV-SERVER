@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The sandbox of the plugin processes: which one is used, what it is asked to do and what happens without it."""
 from __future__ import annotations
 
