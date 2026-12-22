@@ -6,6 +6,10 @@
 
 - The name and e-mail of the author are now in the file headers.
 
+### Tests
+
+- **The node channel has tests for its edge cases:** a bad `to_node`, a `max_body_bytes` that is not a whole number in range, an incompatible policy, a channel file that is not JSON, and the paths that answer `503` (an unreadable tokens file, a registry with a non-text secret, a missing registry and an inbox that cannot be written).
+
 ## [0.3.1] - Current shared tool, regenerated README and no scheduled workflows
 
 - **The shared project tool is refreshed:** `doctor` counts a CHANGELOG note written right under the version heading, and the ecosystem release check reports a clear problem when `repositories` is not a list.
