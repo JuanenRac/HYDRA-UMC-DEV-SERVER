@@ -249,6 +249,16 @@ The health route of the local API answers only `{"status": "ok"}` without the to
   the queue is a local SQLite file, and the only network calls are the optional git fetch of a pinned revision and the local API on loopback.
   No task has permission to deploy, and nothing has run on the target Raspberry Pi 5/CM5 yet.
 
+## 🖼️ Screenshots
+
+Captured on a test bench with made-up sample data and no real installation behind them.
+
+<p align="center">
+  <img src="images/screenshots/inventory.png" alt="Configuration and inventory" width="100%">
+</p>
+
+<p align="center"><em>`config validate` checks a task policy and `inventory scan` lists the projects found under a folder.</em></p>
+
 ## 🚀 Quick start
 
 Requires Python 3.11 or newer.
@@ -339,7 +349,7 @@ HYDRA-UMC-DEV-SERVER/
 ├── docs/                       documents of the project
 ├── examples/plugins/           Example plugins: one report, one generator
 ├── examples/                   plugins/: example plugins (host-report, readme-generator)
-├── images/                     Media and app icons
+├── images/                     README banner and screenshots
 ├── tools/                      project tools and CI checks
 ├── .github/                    CI workflow and issue templates
 ├── build.sh / build.bat        venv + editable install + compile-check + tests

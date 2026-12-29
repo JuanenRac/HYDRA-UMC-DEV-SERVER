@@ -247,6 +247,16 @@ O **HYDRA-UMC-DEV-SERVER** é o anfitrião de desenvolvimento do ecossistema: ex
   nada.** Não há espaço de trabalho, execução de tarefas, fila nem
   chamada de rede em nenhum ponto deste repositório ainda.
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/inventory.png" alt="Configuração e inventário" width="100%">
+</p>
+
+<p align="center"><em>`config validate` verifica uma política de tarefas e `inventory scan` lista os projetos encontrados numa pasta.</em></p>
+
 ## 🚀 Início rápido
 
 Requer Python 3.11 ou superior.
@@ -335,7 +345,7 @@ HYDRA-UMC-DEV-SERVER/
 ├── docs/                       documentos do projeto
 ├── examples/plugins/           Plugins de exemplo: um relatório e um gerador
 ├── examples/                   plugins/: plugins de exemplo (host-report, readme-generator)
-├── images/                     Multimédia e ícones da aplicação
+├── images/                     Banner e capturas do README
 ├── tools/                      ferramentas do projeto e verificações da CI
 ├── .github/                    fluxo de CI e modelos de problemas
 ├── build.sh / build.bat        venv + instalação editável + verificação de compilação + testes
