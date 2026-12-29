@@ -6,6 +6,7 @@
 
 ### Changed
 
+- The lock of the shared tools records the current text of the shared files.
 - The name and e-mail of the author are now in the file headers.
 
 ### Tests
