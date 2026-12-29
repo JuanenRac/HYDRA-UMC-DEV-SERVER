@@ -194,6 +194,16 @@ $ hydra-umc-dev-server inventory scan --root ..
   キューはローカルの SQLite ファイルで、ネットワーク呼び出しは固定リビジョンの任意の git 取得とループバック上のローカル API だけ。
   どのタスクにもデプロイの権限はなく、対象の Raspberry Pi 5/CM5 ではまだ何も実行されていない。
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/inventory.png" alt="設定と一覧" width="100%">
+</p>
+
+<p align="center"><em>`config validate` はタスクポリシーを確認し、`inventory scan` はフォルダ内のプロジェクトを一覧表示します。</em></p>
+
 ## 🚀 クイックスタート
 
 Python 3.11 以上が必要です。
@@ -284,7 +294,7 @@ HYDRA-UMC-DEV-SERVER/
 ├── docs/                       プロジェクトの文書
 ├── examples/plugins/           サンプルプラグイン：レポート 1 つとジェネレーター 1 つ
 ├── examples/                   plugins/: サンプルプラグイン (host-report、readme-generator)
-├── images/                     メディアとアプリアイコン
+├── images/                     README のバナーとスクリーンショット
 ├── tools/                      プロジェクトのツールと CI の検査
 ├── .github/                    CI ワークフローと Issue テンプレート
 ├── build.sh / build.bat        venv + 編集可能インストール + チェック + テスト

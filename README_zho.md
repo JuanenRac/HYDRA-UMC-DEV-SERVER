@@ -178,6 +178,16 @@ $ hydra-umc-dev-server inventory scan --root ..
 - **本次交付只做校验与发现——尚未运行任何东西。** 本仓库中目前
   没有工作区、没有任务执行、没有队列，也没有任何网络调用。
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/inventory.png" alt="配置与清单" width="100%">
+</p>
+
+<p align="center"><em>`config validate` 检查任务策略，`inventory scan` 列出某个目录下找到的项目。</em></p>
+
 ## 🚀 快速开始
 
 需要 Python 3.11 或更高版本。
@@ -264,7 +274,7 @@ HYDRA-UMC-DEV-SERVER/
 ├── docs/                       项目文档
 ├── examples/plugins/           示例插件：一个报告和一个生成器
 ├── examples/                   plugins/: 示例插件 (host-report、readme-generator)
-├── images/                     媒体与应用图标
+├── images/                     README 横幅和截图
 ├── tools/                      项目工具和 CI 检查
 ├── .github/                    CI 工作流和 Issue 模板
 ├── build.sh / build.bat        venv + 可编辑安装 + 检查 + 测试

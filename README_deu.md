@@ -265,6 +265,16 @@ Die Gesundheitsroute der lokalen API antwortet ohne Token nur mit `{"status": "o
   die Warteschlange ist eine lokale SQLite-Datei, und die einzigen Netzwerkaufrufe sind der optionale git-Abruf einer festgelegten Revision und die lokale API auf Loopback.
   Keine Aufgabe darf ausrollen, und auf dem Ziel-Raspberry-Pi 5/CM5 lief noch nichts.
 
+## 🖼️ Screenshots
+
+Aufgenommen auf einem Prüfstand mit erfundenen Beispieldaten und ohne eine echte Anlage dahinter.
+
+<p align="center">
+  <img src="images/screenshots/inventory.png" alt="Konfiguration und Bestand" width="100%">
+</p>
+
+<p align="center"><em>`config validate` prüft eine Aufgabenrichtlinie, und `inventory scan` listet die in einem Ordner gefundenen Projekte auf.</em></p>
+
 ## 🚀 Schnellstart
 
 Benötigt Python 3.11 oder neuer.
@@ -358,7 +368,7 @@ HYDRA-UMC-DEV-SERVER/
 ├── docs/                       Dokumente des Projekts
 ├── examples/plugins/           Beispiel-Plugins: ein Bericht, ein Generator
 ├── examples/                   plugins/: Beispiel-Plugins (host-report, readme-generator)
-├── images/                     Medien und App-Icons
+├── images/                     README-Banner und Screenshots
 ├── tools/                      Projektwerkzeuge und CI-Prüfungen
 ├── .github/                    CI-Workflow und Issue-Vorlagen
 ├── build.sh / build.bat        venv + editierbare Installation + Prüfung + Tests

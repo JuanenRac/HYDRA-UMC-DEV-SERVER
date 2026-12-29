@@ -261,6 +261,16 @@ La route de santé de l'API locale ne répond que `{"status": "ok"}` sans le jet
   la file est un fichier SQLite local, et les seuls appels réseau sont la récupération facultative par git d'une révision épinglée et l'API locale en loopback.
   Aucune tâche n'a le droit de déployer, et rien n'a encore tourné sur le Raspberry Pi 5/CM5 cible.
 
+## 🖼️ Captures d'écran
+
+Capturées sur un banc d'essai avec des données d'exemple fictives et sans installation réelle derrière.
+
+<p align="center">
+  <img src="images/screenshots/inventory.png" alt="Configuration et inventaire" width="100%">
+</p>
+
+<p align="center"><em>`config validate` vérifie une politique de tâches et `inventory scan` liste les projets trouvés dans un dossier.</em></p>
+
 ## 🚀 Démarrage rapide
 
 Nécessite Python 3.11 ou plus récent.
@@ -352,7 +362,7 @@ HYDRA-UMC-DEV-SERVER/
 ├── docs/                       documents du projet
 ├── examples/plugins/           Plugins d'exemple : un rapport et un générateur
 ├── examples/                   plugins/ : plugins d'exemple (host-report, readme-generator)
-├── images/                     Médias et icônes de l'application
+├── images/                     Bannière et captures du README
 ├── tools/                      outils du projet et vérifications de la CI
 ├── .github/                    workflow de CI et modèles de tickets
 ├── build.sh / build.bat        venv + installation éditable + vérification + tests

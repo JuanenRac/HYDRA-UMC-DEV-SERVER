@@ -1,0 +1,27 @@
+{
+  "screens": [
+    {
+      "file": "inventory.png",
+      "alt": {
+        "en": "Configuration and inventory",
+        "es": "Configuración e inventario",
+        "fr": "Configuration et inventaire",
+        "it": "Configurazione e inventario",
+        "de": "Konfiguration und Bestand",
+        "zh": "配置与清单",
+        "ja": "設定と一覧",
+        "pt": "Configuração e inventário"
+      },
+      "caption": {
+        "en": "`config validate` checks a task policy and `inventory scan` lists the projects found under a folder.",
+        "es": "`config validate` comprueba una política de tareas e `inventory scan` lista los proyectos hallados en una carpeta.",
+        "fr": "`config validate` vérifie une politique de tâches et `inventory scan` liste les projets trouvés dans un dossier.",
+        "it": "`config validate` controlla una politica delle attività e `inventory scan` elenca i progetti trovati in una cartella.",
+        "de": "`config validate` prüft eine Aufgabenrichtlinie, und `inventory scan` listet die in einem Ordner gefundenen Projekte auf.",
+        "zh": "`config validate` 检查任务策略，`inventory scan` 列出某个目录下找到的项目。",
+        "ja": "`config validate` はタスクポリシーを確認し、`inventory scan` はフォルダ内のプロジェクトを一覧表示します。",
+        "pt": "`config validate` verifica uma política de tarefas e `inventory scan` lista os projetos encontrados numa pasta."
+      }
+    }
+  ]
+}

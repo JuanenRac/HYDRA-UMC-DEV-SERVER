@@ -262,6 +262,16 @@ La rotta di salute dell'API locale risponde solo `{"status": "ok"}` senza il tok
   la coda è un file SQLite locale, e le sole chiamate di rete sono il recupero facoltativo con git di una revisione fissata e l'API locale su loopback.
   Nessuna attività ha il permesso di distribuire e nulla è ancora stato eseguito sul Raspberry Pi 5/CM5 di destinazione.
 
+## 🖼️ Schermate
+
+Catturate su un banco di prova con dati di esempio inventati e senza alcuna installazione reale dietro.
+
+<p align="center">
+  <img src="images/screenshots/inventory.png" alt="Configurazione e inventario" width="100%">
+</p>
+
+<p align="center"><em>`config validate` controlla una politica delle attività e `inventory scan` elenca i progetti trovati in una cartella.</em></p>
+
 ## 🚀 Avvio rapido
 
 Richiede Python 3.11 o successivo.
@@ -352,7 +362,7 @@ HYDRA-UMC-DEV-SERVER/
 ├── docs/                       documenti del progetto
 ├── examples/plugins/           Plugin di esempio: un report e un generatore
 ├── examples/                   plugins/: plugin di esempio (host-report, readme-generator)
-├── images/                     Media e icone dell'app
+├── images/                     Banner e schermate del README
 ├── tools/                      strumenti del progetto e controlli della CI
 ├── .github/                    workflow di CI e modelli di segnalazione
 ├── build.sh / build.bat        venv + installazione editabile + controllo + test
