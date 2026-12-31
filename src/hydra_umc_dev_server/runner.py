@@ -192,20 +192,24 @@ def run_task(
     outcome = OUTCOME_COMPLETED
     exit_code: int | None = None
     killed = False
-    while True:
-        exit_code = handle.poll()
-        if exit_code is not None:
-            break
-        elapsed = clock.monotonic() - started
-        if cancel_token is not None and cancel_token.cancelled:
-            handle.kill_tree()
-            outcome, killed = OUTCOME_CANCELLED, True
-            break
-        if elapsed >= recipe.timeout_seconds:
-            handle.kill_tree()
-            outcome, killed = OUTCOME_TIMED_OUT, True
-            break
-        clock.sleep(poll_interval)
+    try:
+        while True:
+            exit_code = handle.poll()
+            if exit_code is not None:
+                break
+            elapsed = clock.monotonic() - started
+            if cancel_token is not None and cancel_token.cancelled:
+                handle.kill_tree()
+                outcome, killed = OUTCOME_CANCELLED, True
+                break
+            if elapsed >= recipe.timeout_seconds:
+                handle.kill_tree()
+                outcome, killed = OUTCOME_TIMED_OUT, True
+                break
+            clock.sleep(poll_interval)
+    except BaseException:
+        handle.kill_tree()  # Ctrl-C or an error while waiting: the command must not stay running on its own
+        raise
 
     return RunResult(
         task_id=recipe.task_id,

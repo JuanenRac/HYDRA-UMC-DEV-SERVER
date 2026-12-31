@@ -410,7 +410,8 @@ class SystemSourceInspector:
 
         result = subprocess.run(
             ("git", "--no-optional-locks", "-C", root, *args),
-            text=True,
+            encoding="utf-8",  # git writes names in UTF-8, whatever the code page of this computer says
+            errors="surrogateescape",
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             check=False,
@@ -453,7 +454,7 @@ class SystemSourceInspector:
             seen: set[str] = set()
             for opt in (("--cached",), ("--others", "--exclude-standard")):
                 for line in self._run_git(root, "ls-files", "-z", *opt).split("\0"):
-                    rel = line.strip().replace("\\", "/")
+                    rel = line.replace("\\", "/")
                     full = os.path.join(root, rel)
                     # a symbolic link is never followed: its target may be outside the repository
                     if rel and rel not in seen and os.path.isfile(full) and not os.path.islink(full):
