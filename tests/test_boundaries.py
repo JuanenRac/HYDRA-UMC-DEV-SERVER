@@ -47,7 +47,7 @@ class _Run:
 class RemoteStationValidationTests(unittest.TestCase):
     def test_wildcard_and_link_local_addresses_are_not_private_binds(self):
         for address in ("0.0.0.0", "::", "169.254.1.1", "fe80::1"):
-            access = RemoteAccess.from_dict({"kind": "code-server", "port": 8722, "bind_address": address})
+            access = RemoteAccess.from_dict({"kind": "code-server", "port": 8722, "bind_address": address, "allow_public_bind": True})
             self.assertFalse(access.is_loopback_or_private(), address)
         for address in ("127.0.0.1", "192.168.0.180", "10.1.2.3", "::1"):
             access = RemoteAccess.from_dict({"kind": "code-server", "port": 8722, "bind_address": address})
