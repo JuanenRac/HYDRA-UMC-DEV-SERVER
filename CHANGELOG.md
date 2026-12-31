@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The README files in the eight languages state the current number of automated tests, 989.
+
 ## [0.3.2] - Recovery after a dead worker and other robustness fixes
 
 ### Fixed
