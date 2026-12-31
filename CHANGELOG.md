@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **The remote station refuses `0.0.0.0`, `::` and link-local addresses** without `allow_public_bind`, as the preflight and the documentation say.
+- **An escalation that could not be written is not reported as already received** when the node sends it again.
+- **A full disk or a permission error records the task as failed** instead of stopping the worker with the task leased; an interruption no longer leaves the command running.
+- **The migration inventory no longer leaves out files with names outside ASCII on Windows,** or names that begin or end with a space.
+- **A task whose worker died is run again** instead of being recorded as failed because the folder of the first attempt was still there; the old folder is left as it is.
+
 ### Added
 
 - A screenshot in the README, in the eight languages, from a real run with made-up sample data.

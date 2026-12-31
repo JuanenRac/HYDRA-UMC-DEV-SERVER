@@ -129,7 +129,11 @@ def work_once(
         renewing = _RenewingClock(queue, grant, lease_seconds, token, clock)
         workspace = None
         try:
-            workspace = allocate_workspace(workspace_base, recipe.task_id, filesystem)
+            name = recipe.task_id
+            if grant.attempt > 1 and filesystem.exists(f"{workspace_base.rstrip('/')}/{name}"):
+                # the folder of an earlier attempt (a worker that died, or a kept failure) is left as it is
+                name = f"{recipe.task_id[:118]}.try{grant.attempt}"
+            workspace = allocate_workspace(workspace_base, name, filesystem)
             source = policy.repo_sources.get(recipe.repo)
             if source is not None:
                 staged = stage_repo(workspace.root, source, recipe.revision, run=git)
@@ -139,11 +143,13 @@ def work_once(
         except ConfigValidationError as exc:
             # a refusal before or while starting (collision, staging, sandbox required but absent)
             result = _failed_run(grant, str(exc))
+        except OSError as exc:  # a full disk, a permission: the task is recorded, never left leased
+            result = _failed_run(grant, f"the workspace could not be prepared or used: {exc}")
         observed = observe_base(grant) if observe_base is not None else grant.base_fingerprint
         recorded = queue.record_result(grant.task_id, worker_id, result, observed)
         ok = result.outcome == "completed" and result.exit_code == 0
         if workspace is not None and should_remove(policy.workspace_retention, completed_ok=ok):
-            removed = remove_workspace(workspace_base, recipe.task_id)
+            removed = remove_workspace(workspace_base, workspace.root.rsplit("/", 1)[-1])
         if renewing.lost:
             outcome = "lease-lost"
         else:

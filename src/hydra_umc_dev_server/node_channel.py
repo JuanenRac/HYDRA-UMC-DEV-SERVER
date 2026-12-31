@@ -26,6 +26,7 @@ import hashlib
 import hmac
 import json
 import os
+import threading
 import re
 import secrets
 from dataclasses import dataclass
@@ -198,13 +199,20 @@ class NodeChannel:
         inbox = self.settings.inbox_dir
         inbox.mkdir(parents=True, exist_ok=True)
         target = inbox / (message.message_id.replace(":", "_") + ".json")
+        # Written aside and put under its name only when complete: a failed write must not leave a name that makes the retry look delivered.
+        partial = inbox / f".{target.name}.{os.getpid()}.{threading.get_ident()}.part"
         try:
-            descriptor = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            descriptor = os.open(partial, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+                json.dump({"from_node": node, "received_at": _now(), "message": message.to_dict(include_mac=False)}, stream, indent=2, sort_keys=True)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.link(partial, target)  # fails when the name is already there
         except FileExistsError:  # the same escalation again with a fresh nonce: acknowledged, not stored twice
             return 200, {"ok": True, "duplicate": True, "message_id": message.message_id}
         except OSError:
             return 503, {"ok": False, "error": "the channel is not available"}
-        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
-            json.dump({"from_node": node, "received_at": _now(), "message": message.to_dict(include_mac=False)}, stream, indent=2, sort_keys=True)
+        finally:
+            partial.unlink(missing_ok=True)
         return 200, {"ok": True, "duplicate": False, "message_id": message.message_id}
 

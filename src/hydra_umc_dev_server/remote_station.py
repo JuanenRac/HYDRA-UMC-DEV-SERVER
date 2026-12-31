@@ -157,7 +157,9 @@ class RemoteAccess:
         if bind_address:
             try:
                 addr = ipaddress.ip_address(bind_address)
-                if not (addr.is_loopback or addr.is_private) and not allow_public_bind:
+                # the same rule as the preflight: "every interface" and link-local are not private places to listen
+                open_to_all = addr.is_unspecified or addr.is_link_local or addr.is_multicast
+                if (open_to_all or not (addr.is_loopback or addr.is_private)) and not allow_public_bind:
                     errors.append(
                         f"'bind_address' {bind_address!r} is routable/public - refusing without "
                         "'allow_public_bind': true (a remote-editing endpoint on a dev host defaults to loopback/private)"
