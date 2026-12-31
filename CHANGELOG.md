@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.2] - Recovery after a dead worker and other robustness fixes
+
 ### Fixed
 
 - **The remote station refuses `0.0.0.0`, `::` and link-local addresses** without `allow_public_bind`, as the preflight and the documentation say.
